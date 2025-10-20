@@ -1,0 +1,2 @@
+to apply new swagger.json run:
+npx openapi --input ./swagger.json --output src/api --client fetch --useOptions true --exportSchemas true

@@ -3,7 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { OpenAPI } from "./api/core/OpenAPI";
 import { LogsService } from "./api/services/LogsService";
 
-OpenAPI.BASE = "https://localhost:7053";
+// OpenAPI.BASE = "https://localhost:7053";
+//OpenAPI.BASE = import.meta.env.VITE_API_BASE || "";
+OpenAPI.BASE = import.meta.env.VITE_API_BASE || "";
+console.log("API BASE URL:", OpenAPI.BASE);
 
 type Filters = {
   sourceContext?: string;
@@ -55,9 +58,9 @@ export default function App() {
   const end = filters.offset + rows.length;
   const page = Math.floor(filters.offset / filters.limit) + 1;
 
-  // Helpers to update form state
-  const setField = <K extends keyof Filters>(key: K, value: Filters[K]) =>
-    setFilters((s) => ({ ...s, [key]: value }));
+  // // Helpers to update form state
+  // const setField = <K extends keyof Filters>(key: K, value: Filters[K]) =>
+  //   setFilters((s) => ({ ...s, [key]: value }));
 
   // Pagination handlers
   const nextPage = () =>
@@ -65,11 +68,11 @@ export default function App() {
   const prevPage = () =>
     setFilters((s) => ({ ...s, offset: Math.max(0, s.offset - s.limit) }));
 
-  // When submitting filters, reset offset to 0
-  const applyFilters = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFilters((s) => ({ ...s, offset: 0 }));
-  };
+  // // When submitting filters, reset offset to 0
+  // const applyFilters = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setFilters((s) => ({ ...s, offset: 0 }));
+  // };
 
   // local states for text inputs
   const [sourceContextRaw, setSourceContextRaw] = useState(
